@@ -193,6 +193,17 @@ describe('Misc.', () => {
     );
   }).timeout(60000);
 
+  it('Should format command times with a custom function.', async function () {
+    await runTest(
+      commandBase(['commandTimings=custom'], ['happyFlow.spec.js']),
+      (error, stdout, stderr) => {
+        expect(clean(stdout, true)).to.match(
+          /Time: \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z\n      cy:command/
+        );
+      }
+    );
+  }).timeout(60000);
+
   it('Should log command times in seconds.', async function () {
     await runTest(
       commandBase(['commandTimings=seconds'], ['happyFlow.spec.js']),

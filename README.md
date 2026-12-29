@@ -179,10 +179,24 @@ contain all types of commands that are not specially treated.
 
 #### `options.commandTimings`
 
-null | 'timestamp' | 'seconds'; default: null;
+null | 'timestamp' | 'seconds' | ((date: Date) => string); default: null;
 Record and log the time when the logs were generated.
 'timestamp' is the epoch timestamp in milliseconds.
 'seconds' is the number of seconds since the test start, displaying the milliseconds as decimals.
+
+For a custom format, pass a function that receives a Date when each log is collected.
+For example, to display the local date as DD/MM/YY:
+
+```js
+const formatter = new Intl.DateTimeFormat('en-GB', {
+  day: '2-digit',
+  month: '2-digit',
+  year: '2-digit',
+});
+require('cypress-terminal-report/src/installLogsCollector')({
+  commandTimings: (date) => formatter.format(date),
+});
+```
 
 #### `options.filterLog`
 

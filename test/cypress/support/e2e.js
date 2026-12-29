@@ -113,7 +113,8 @@ if (env.enableContinuousLogging == '1') {
   config.enableContinuousLogging = true;
 }
 if (env.commandTimings) {
-  config.commandTimings = env.commandTimings;
+  config.commandTimings =
+    env.commandTimings === 'custom' ? (date) => date.toISOString() : env.commandTimings;
 }
 if (env.logDeliveryTimeout) {
   config.logDeliveryTimeout = Number(env.logDeliveryTimeout);
