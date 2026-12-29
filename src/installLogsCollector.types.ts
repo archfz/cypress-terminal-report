@@ -65,10 +65,10 @@ export interface SupportOptions {
   enableContinuousLogging?: boolean;
 
   /**
-   * Adds time information to logs.
+   * Adds time information to logs. A formatter receives the time each log was collected.
    * @default null
    */
-  commandTimings?: null | CommandTimings;
+  commandTimings?: null | CommandTimings | ((date: Date) => string);
 
   /**
    * Maximum length of a single collected log message. Messages longer than this will be trimmed at collection time,

@@ -33,11 +33,16 @@ export default class LogCollectorState extends EventTarget {
     this.isStrict = false;
     this.suiteStartTime = null;
 
-    if (this.config.commandTimings == 'timestamp') {
+    const {commandTimings} = this.config;
+    if (typeof commandTimings === 'function') {
+      this.logProcessors.push((log) => {
+        log.timeString = commandTimings(new Date(Date.now()));
+      });
+    } else if (commandTimings == 'timestamp') {
       this.logProcessors.push((log) => {
         log.timeString = Date.now() + '';
       });
-    } else if (this.config.commandTimings == 'seconds') {
+    } else if (commandTimings == 'seconds') {
       this.logProcessors.push((log) => {
         log.timeString = (Date.now() - (this.suiteStartTime?.getTime() || 0)) / 1000 + 's';
       });
