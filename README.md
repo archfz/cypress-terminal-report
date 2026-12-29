@@ -191,11 +191,11 @@ For example, to display the local date as DD/MM/YY:
 const formatter = new Intl.DateTimeFormat('en-GB', {
   day: '2-digit',
   month: '2-digit',
-  year: '2-digit',
-});
+  year: '2-digit'
+})
 require('cypress-terminal-report/src/installLogsCollector')({
-  commandTimings: (date) => formatter.format(date),
-});
+  commandTimings: (date) => formatter.format(date)
+})
 ```
 
 #### `options.filterLog`
